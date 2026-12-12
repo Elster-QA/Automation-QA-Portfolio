@@ -69,7 +69,7 @@ test('name', async ({ page }) => {
 
     await navigation.goToHomePage()
 
-    await navigation.goToDeleteAccount()
+    await navigation.goToDeleteAccount(genNewEmail)
     
 
 

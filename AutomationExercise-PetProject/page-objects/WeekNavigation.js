@@ -1,10 +1,11 @@
 import { expect } from '@playwright/test'
 
+
 export class WeekNavigation {
     constructor(page) {
         this.page = page
         this.logo = page.locator('[class="logo pull-left"]')
-        this.loginButton = page.getByRole('link', { name: ' Signup / Login' })
+        this.loginButton = page.getByRole('link', { name: ' Signup / Login' })
         this.productPageButton = page.getByRole('link', { name: ' Products' })
         this.adCloseButtonProductsPage3 = page.locator('iframe[name="aswift_3"]').contentFrame().getByRole('button', { name: 'Close ad' })
         this.adCloseButtonProductsPage2 = page.locator('iframe[name="aswift_2"]').contentFrame().getByRole('button', { name: 'Close ad' })
@@ -13,7 +14,15 @@ export class WeekNavigation {
         this.homeButton = page.getByRole('link', { name: ' Home' })
         this.deleteAccButton = page.getByRole('link', { name: ' Delete Account' })
         this.titleAccess = page.locator('[data-qa="account-deleted"]')
+
         this.continueButton = page.locator('[data-qa="continue-button"]')
+        this.loginField = page.locator('[data-qa="login-email"]')
+        this.passwordField = page.locator('[data-qa="login-password"]')
+        this.loginButtonDown = page.getByRole('button', { name: 'Login' })
+        this.alertMessage = page.getByText('Your email or password is')
+        
+        
+        
 
     }
 
@@ -66,15 +75,24 @@ export class WeekNavigation {
         await expect(this.page).toHaveURL('/')
     }
 
-    goToDeleteAccount = async () => {
+    goToDeleteAccount = async (genNewEmail) => {
         await this.deleteAccButton.waitFor()
         await this.deleteAccButton.click()
         await expect(this.page).toHaveURL(/delete_account/)
         await expect(this.titleAccess).toHaveText('Account Deleted!')
         await this.continueButton.waitFor()
         await this.continueButton.click()
-        
+
+        await this.loginButton.waitFor()
+        await this.loginButton.click()
+        await this.loginField.fill(genNewEmail)
+        await this.passwordField.waitFor()
+        await this.passwordField.fill(process.env.WEEK_PASS)
+        await this.loginButtonDown.click()
+        await expect(this.alertMessage).toBeVisible(true)
+
+
     }
 
-    
+
 }
