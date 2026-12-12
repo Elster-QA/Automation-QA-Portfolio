@@ -10,6 +10,10 @@ export class WeekNavigation {
         this.adCloseButtonProductsPage2 = page.locator('iframe[name="aswift_2"]').contentFrame().getByRole('button', { name: 'Close ad' })
         this.basketPageButton = page.getByRole('link', { name: ' Cart' })
         this.contactUsButton = page.locator('a[href="/contact_us"]')
+        this.homeButton = page.getByRole('link', { name: ' Home' })
+        this.deleteAccButton = page.getByRole('link', { name: ' Delete Account' })
+        this.titleAccess = page.locator('[data-qa="account-deleted"]')
+        this.continueButton = page.locator('[data-qa="continue-button"]')
 
     }
 
@@ -56,6 +60,21 @@ export class WeekNavigation {
         await expect(this.page).toHaveURL(/\/contact_us/)
     }
 
+    goToHomePage = async () => {
+        await this.homeButton.waitFor()
+        await this.homeButton.click()
+        await expect(this.page).toHaveURL('/')
+    }
 
+    goToDeleteAccount = async () => {
+        await this.deleteAccButton.waitFor()
+        await this.deleteAccButton.click()
+        await expect(this.page).toHaveURL(/delete_account/)
+        await expect(this.titleAccess).toHaveText('Account Deleted!')
+        await this.continueButton.waitFor()
+        await this.continueButton.click()
+        
+    }
 
+    
 }

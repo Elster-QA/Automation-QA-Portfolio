@@ -36,11 +36,11 @@ export class WeekSignupPage {
         await this.passField.fill(process.env.WEEK_PASS)
 
         await this.dayDropList.waitFor()
-        await this.dayDropList.selectOption('5')
+        await this.dayDropList.selectOption('8')
         await this.monthDropList.waitFor()
-        await this.monthDropList.selectOption('5')
+        await this.monthDropList.selectOption('8')
         await this.yearDropList.waitFor()
-        await this.yearDropList.selectOption('1987')
+        await this.yearDropList.selectOption('1995')
 
         await this.checkBoxOne.click()
         await this.checkBoxTwo.click()

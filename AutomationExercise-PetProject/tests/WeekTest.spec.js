@@ -63,10 +63,13 @@ test('name', async ({ page }) => {
     const countAfterAdd = await cartPage.getCountItemInBasket(itemDataInCart.inCartLace_Top)
     expect(countBeforeAdd).toEqual(countAfterAdd)
 
-// await page.pause()
     await navigation.goToContactUsPage()
     const contactUsPage = new WeekContactUsPage(page)
     await contactUsPage.entryDataToPageContactUs()
+
+    await navigation.goToHomePage()
+
+    await navigation.goToDeleteAccount()
     
 
 
