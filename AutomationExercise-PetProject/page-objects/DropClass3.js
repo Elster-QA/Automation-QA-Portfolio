@@ -7,10 +7,11 @@ export class DropClass3 {
         this.reserveNowButton = page.getByRole('button', { name: 'Reserve Now' })
         this.cancelReserveButton = page.getByRole('button', { name: 'Cancel' })
         this.alertBlock = page.locator('.alert-danger')
-        this.alertBlockFirstInput = page.locator('.alert-danger').locator('li').getByText('Firstname should not be blank')
-
 
         this.firstNameInput = page.locator('input[name="firstname"]')
+        this.lastNameInput = page.locator('input[name="lastname"]')
+        this.lastEmailInput = page.locator('input[name="email"]')
+        this.lastPhoneInput = page.locator('input[name="phone"]')
     }
 
     checkOnEmptyInput = async () => {
@@ -23,15 +24,18 @@ export class DropClass3 {
         await this.reserveNowButton.click()
         await this.reserveNowButton.click()
         await expect(this.alertBlock).toBeVisible(true)
-        await expect(this.alertBlockFirstInput).toBeVisible(true)
-        await this.firstNameInput.fill(bookData.firstName)
+        await expect(this.alertBlockFirstInputEmpty).toBeVisible(true)
+        await this.firstNameInput.fill(bookData.firstNegName)
+        
         await this.reserveNowButton.click()
-        await expect(this.alertBlockFirstInput).toBeHidden(true)
+        await expect(this.alertBlockFirstInputEmpty).toBeHidden(true)
+
+       
 
 
     }
 
 
-    
+
 
 }
