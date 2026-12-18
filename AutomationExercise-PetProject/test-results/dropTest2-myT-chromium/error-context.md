@@ -12,25 +12,10 @@
 # Error details
 
 ```
-Error: expect(locator).toBeHidden() failed
-
-Locator:  locator('.alert-danger').locator('li').nth(4)
-Expected: hidden
-Received: visible
-Timeout:  5000ms
-
+Error: locator.click: Target page, context or browser has been closed
 Call log:
-  - Expect "toBeHidden" locator('.alert-danger').locator('li').nth(4) with timeout 5000ms
-  - waiting for locator('.alert-danger').locator('li').nth(4)
-    2 × locator resolved to <li>size must be between 3 and 30</li>
-      - unexpected value "visible"
-    12 × locator resolved to <li>Lastname should not be blank</li>
-       - unexpected value "visible"
+  - waiting for getByRole('button', { name: 'Back' })
 
-```
-
-```yaml
-- listitem: Lastname should not be blank
 ```
 
 # Test source
@@ -45,38 +30,43 @@ Call log:
   7  |         this.reserveNowButton = page.getByRole('button', { name: 'Reserve Now' })
   8  |         this.cancelReserveButton = page.getByRole('button', { name: 'Cancel' })
   9  |         this.alertBlock = page.locator('.alert-danger')
-  10 |         this.alertBlockFirstInputEmpty = page.locator('.alert-danger').locator('li').getByText('Firstname should not be blank')
-  11 |         this.alertBlockFirstInputSmall = page.locator('.alert-danger').locator('li').nth(4)
-  12 | 
-  13 |             this.firstNameInput = page.locator('input[name="firstname"]')
-  14 |     }
+  10 | 
+  11 |         this.firstNameInput = page.locator('input[name="firstname"]')
+  12 |         this.lastNameInput = page.locator('input[name="lastname"]')
+  13 |         this.emailInput = page.locator('input[name="email"]')
+  14 |         this.phoneInput = page.locator('input[name="phone"]')
   15 | 
-  16 |     checkOnEmptyInput = async () => {
-  17 | 
-  18 |         await this.reserveNowButton.waitFor()
-  19 |         await this.reserveNowButton.click()
-  20 |         await expect(this.cancelReserveButton).toBeVisible(true)
-  21 |         await this.cancelReserveButton.click()
-  22 |         await expect(this.cancelReserveButton).toBeHidden(true)
-  23 |         await this.reserveNowButton.click()
-  24 |         await this.reserveNowButton.click()
-  25 |         await expect(this.alertBlock).toBeVisible(true)
-  26 |         await expect(this.alertBlockFirstInputEmpty).toBeVisible(true)
-  27 |         await this.firstNameInput.fill(bookData.firstNegName)
-  28 |         await this.reserveNowButton.click()
-  29 |         await expect(this.alertBlockFirstInputEmpty).toBeHidden(true)
+  16 |         this.backBotton = page.getByRole('button', { name: 'Back' })
+  17 |     }
+  18 | 
+  19 |     checkOnEmptyInput = async () => {
+  20 | 
+  21 |         await this.reserveNowButton.waitFor()
+  22 |         await this.reserveNowButton.click()
+  23 |         await expect(this.cancelReserveButton).toBeVisible(true)
+  24 |         await this.cancelReserveButton.click()
+  25 |         await expect(this.cancelReserveButton).toBeHidden(true)
+  26 |         await this.reserveNowButton.click()
+  27 |         await this.reserveNowButton.click()
+  28 |         await expect(this.alertBlock).toBeVisible(true)
+  29 | 
   30 | 
-  31 |         await this.firstNameInput.fill(bookData.firstFullName)
-  32 |         await expect(this.alertBlockFirstInputSmall).toBeVisible(true)
-  33 |         await this.reserveNowButton.click()
-> 34 |         await expect(this.alertBlockFirstInputSmall).toBeHidden(true)
-     |                                                      ^ Error: expect(locator).toBeHidden() failed
-  35 | 
-  36 | 
-  37 |     }
+  31 |         await this.firstNameInput.fill(bookData.firstName)
+  32 |         await this.lastNameInput.fill(bookData.lastName)
+  33 |         await this.emailInput.fill(bookData.email)
+  34 |         await this.phoneInput.fill(bookData.phone)
+  35 |         await this.reserveNowButton.click()
+> 36 |         await this.backBotton.click()
+     |                               ^ Error: locator.click: Target page, context or browser has been closed
+  37 |         await expect(this.alertBlockFirstInputEmpty).toBeHidden(true)
   38 | 
   39 | 
   40 | 
   41 | 
-  42 | }
+  42 |     }
+  43 | 
+  44 | 
+  45 | 
+  46 | 
+  47 | }
 ```
