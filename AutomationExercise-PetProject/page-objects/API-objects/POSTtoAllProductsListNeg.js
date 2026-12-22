@@ -1,7 +1,7 @@
 import fetch from 'node-fetch'
 
 
-export const POSTtoAllProductsListNeg = async () => {
+export const postToAllProductsList = async () => {
     const response = await fetch('https://automationexercise.com/api/productsList', {
         method: 'POST'
     

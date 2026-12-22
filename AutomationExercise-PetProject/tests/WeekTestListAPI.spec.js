@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test'
 import { getAllProductsList } from '../page-objects/API-objects/getAllProducts'
-import { POSTtoAllProductsListNeg } from '../page-objects/API-objects/POSTtoAllProductsListNeg'
+import { postToAllProductsList } from '../page-objects/API-objects/POSTtoAllProductsListNeg'
+import { getAllBrandsList } from '../page-objects/API-objects/getAllBrandsList'
 
 
 
@@ -12,12 +13,19 @@ test('Get all products list', async () => {
     expect(response.products.length).toBeGreaterThan(0)
 })
 
-test('POSTtoAllProductsList', async () => {
-    const response = await POSTtoAllProductsListNeg()
+test('postToAllProductsList', async () => {
+    const response = await postToAllProductsList()
 
     expect(response.responseCode).toBe(405)
     expect(response.message).toBeDefined()
     expect(response.message).toBe('This request method is not supported.')
 })
 
+test('getAllBrandsList', async () => {
+    const response = await getAllBrandsList()
 
+    expect(response.responseCode).toBe(200)
+    expect(response.brands).toBeDefined()
+    expect(response.brands.length).toBeGreaterThan(0)
+}
+)
