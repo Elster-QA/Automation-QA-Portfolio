@@ -2,7 +2,7 @@
   "name": "aqa-pet-project",
   "version": "1.0.0",
   "private": true,
-   "scripts": {
+  "scripts": {
     "test": "playwright test --headed",
     "test:ci": "playwright test"
   },
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "dotenv": "^16.0.3",
+    "node-fetch": "^3.3.2",
     "uuid": "^9.0.0"
   }
 }
