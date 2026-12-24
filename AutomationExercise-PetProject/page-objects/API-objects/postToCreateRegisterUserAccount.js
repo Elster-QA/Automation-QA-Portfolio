@@ -1,24 +1,24 @@
 import fetch from 'node-fetch'
 
-export const postToCreateRegisterUserAccount = async (genNewEmail, adressData) => {
+export const postToCreateRegisterUserAccount = async (genNewEmailAPI, adressDataAPI) => {
     const formData = new FormData()
-    formData.append('name', 'JohnAPI')
-    formData.append('email', genNewEmail)
+    formData.append('name', adressDataAPI.name)
+    formData.append('email', genNewEmailAPI)
     formData.append('password', process.env.WEEK_PASS)
-    formData.append('title', 'Mr')
-    formData.append('birth_date', '08')
-    formData.append('birth_month', '08')
-    formData.append('birth_year', '1995')
-    formData.append('firstname', adressData.firstName)
-    formData.append('lastname', adressData.lastName)
-    formData.append('company', adressData.companyName)
-    formData.append('address1', adressData.adress.join(', '))
-    formData.append('address2', adressData.adress2.join(', '))
-    formData.append('country', adressData.countryName)
-    formData.append('zipcode', adressData.zipNumber)
-    formData.append('state', adressData.stateName)
-    formData.append('city', adressData.cityName)
-    formData.append('mobile_number', adressData.mobileNumber)
+    formData.append('title', adressDataAPI.title)
+    formData.append('birth_date', adressDataAPI.birth_date)
+    formData.append('birth_month', adressDataAPI.birth_month)
+    formData.append('birth_year', adressDataAPI.birth_year)
+    formData.append('firstname', adressDataAPI.firstName)
+    formData.append('lastname', adressDataAPI.lastName)
+    formData.append('company', adressDataAPI.companyName)
+    formData.append('address1', adressDataAPI.adress.join(', '))
+    formData.append('address2', adressDataAPI.adress2.join(', '))
+    formData.append('country', adressDataAPI.countryName)
+    formData.append('zipcode', adressDataAPI.zipNumber)
+    formData.append('state', adressDataAPI.stateName)
+    formData.append('city', adressDataAPI.cityName)
+    formData.append('mobile_number', adressDataAPI.mobileNumber)
 
     const response = await fetch('https://automationexercise.com/api/createAccount', {
         method: 'POST',

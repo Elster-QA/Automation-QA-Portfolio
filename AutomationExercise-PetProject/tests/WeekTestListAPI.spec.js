@@ -6,7 +6,7 @@ import { putToAllBrandsList } from '../page-objects/API-objects/putToAllBrandsLi
 import { postToSearchProduct } from '../page-objects/API-objects/postToSearchProduct'
 import { postToSearchProductWithoutParameter } from '../page-objects/API-objects/postToSearchProductWithoutParameterNeg'
 import { postToCreateRegisterUserAccount } from '../page-objects/API-objects/postToCreateRegisterUserAccount'
-import { adressData, genNewEmail } from '../data/WeekData'
+import { adressDataAPI, genNewEmailAPI } from '../data/WeekDataAPI'
 
 test('Get all products list', async () => {
     const response = await getAllProductsList()
@@ -57,7 +57,7 @@ test('postToSearchProductWithoutParameter', async () => {
 })
 
 test('postToCreateRegisterUserAccount', async () => {
-    const response = await postToCreateRegisterUserAccount(genNewEmail, adressData)
+    const response = await postToCreateRegisterUserAccount(genNewEmailAPI, adressDataAPI)
 
     expect(response.responseCode).toBe(201)
     expect(response.message).toBeDefined()
