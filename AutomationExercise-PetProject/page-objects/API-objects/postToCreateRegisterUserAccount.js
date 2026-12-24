@@ -19,7 +19,7 @@ export const postToCreateRegisterUserAccount = async (genNewEmailAPI, adressData
     formData.append('state', adressDataAPI.stateName)
     formData.append('city', adressDataAPI.cityName)
     formData.append('mobile_number', adressDataAPI.mobileNumber)
-
+    
     const response = await fetch('https://automationexercise.com/api/createAccount', {
         method: 'POST',
         body: formData

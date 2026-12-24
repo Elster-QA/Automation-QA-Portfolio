@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import { getAllProductsList } from '../page-objects/API-objects/getAllProducts'
 import { postToAllProductsList } from '../page-objects/API-objects/POSTtoAllProductsListNeg'
 import { getAllBrandsList } from '../page-objects/API-objects/getAllBrandsList'
@@ -7,6 +7,9 @@ import { postToSearchProduct } from '../page-objects/API-objects/postToSearchPro
 import { postToSearchProductWithoutParameter } from '../page-objects/API-objects/postToSearchProductWithoutParameterNeg'
 import { postToCreateRegisterUserAccount } from '../page-objects/API-objects/postToCreateRegisterUserAccount'
 import { adressDataAPI, genNewEmailAPI } from '../data/WeekDataAPI'
+import { postToVerifyLoginWithValidDetails } from '../page-objects/API-objects/postToVerifyLoginWithValidDetails'
+
+
 
 test('Get all products list', async () => {
     const response = await getAllProductsList()
@@ -56,12 +59,26 @@ test('postToSearchProductWithoutParameter', async () => {
     expect(response.message).toBe('Bad request, search_product parameter is missing in POST request.')
 })
 
-test('postToCreateRegisterUserAccount', async () => {
-    const response = await postToCreateRegisterUserAccount(genNewEmailAPI, adressDataAPI)
 
-    expect(response.responseCode).toBe(201)
-    expect(response.message).toBeDefined()
-    expect(response.message).toBe('User created!')
+test.describe('Create account and verify login', () => {
+
+    test.describe.configure({ mode: 'serial' })
+
+
+    test('postToCreateRegisterUserAccount', async () => {
+        const response = await postToCreateRegisterUserAccount(genNewEmailAPI, adressDataAPI)
+
+        expect(response.responseCode).toBe(201)
+        expect(response.message).toBeDefined()
+        expect(response.message).toBe('User created!')
+    })
+
+    test('postToVerifyLoginWithValidDetails', async () => {
+        const response = await postToVerifyLoginWithValidDetails(genNewEmailAPI)
+
+        expect(response.responseCode).toBe(200)
+        expect(response.message).toBeDefined()
+        expect(response.message).toBe('User exists!')
+    })
+
 })
-
-
