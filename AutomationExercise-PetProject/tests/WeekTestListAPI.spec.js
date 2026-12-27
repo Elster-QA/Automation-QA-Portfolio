@@ -8,6 +8,7 @@ import { postToSearchProductWithoutParameter } from '../page-objects/API-objects
 import { postToCreateRegisterUserAccount } from '../page-objects/API-objects/postToCreateRegisterUserAccount'
 import { adressDataAPI, genNewEmailAPI } from '../data/WeekDataAPI'
 import { postToVerifyLoginWithValidDetails } from '../page-objects/API-objects/postToVerifyLoginWithValidDetails'
+import { postToVerifyLoginWithoutEmailParameter } from '../page-objects/API-objects/postToVerifyLoginWithoutEmailParameterNeg'
 
 
 
@@ -81,4 +82,12 @@ test.describe('Create account and verify login', () => {
         expect(response.message).toBe('User exists!')
     })
 
+})
+
+test('postToVerifyLoginWithoutEmailParameter', async () => {
+    const response = await postToVerifyLoginWithoutEmailParameter()
+
+    expect(response.responseCode).toBe(400)
+    expect(response.message).toBeDefined()
+    expect(response.message).toBe('Bad request, email or password parameter is missing in POST request.')
 })
