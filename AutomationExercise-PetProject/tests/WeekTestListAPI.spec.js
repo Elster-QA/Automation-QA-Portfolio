@@ -9,6 +9,11 @@ import { postToCreateRegisterUserAccount } from '../page-objects/API-objects/pos
 import { adressDataAPI, genNewEmailAPI } from '../data/WeekDataAPI'
 import { postToVerifyLoginWithValidDetails } from '../page-objects/API-objects/postToVerifyLoginWithValidDetails'
 import { postToVerifyLoginWithoutEmailParameter } from '../page-objects/API-objects/postToVerifyLoginWithoutEmailParameterNeg'
+import { deleteToVerifyLogin } from '../page-objects/API-objects/deleteToVerifyLoginNeg'
+import {getUserAccountDetailByEmail} from '../page-objects/API-objects/getUserAccountDetailByEmail'
+import {postToVerifyLoginWithInvalidDetails} from '../page-objects/API-objects/postToVerifyLoginWithInvalidDetailsNeg'
+
+
 
 
 
@@ -82,6 +87,25 @@ test.describe('Create account and verify login', () => {
         expect(response.message).toBe('User exists!')
     })
 
+    test('postToVerifyLoginWithInvalidDetails', async () => {
+    const response = await postToVerifyLoginWithInvalidDetails(genNewEmailAPI)
+
+    expect(response.responseCode).toBe(404)
+    expect(response.message).toBeDefined()
+    expect(response.message).toBe('User not found!')
+    
+})
+
+test('getUserAccountDetailByEmail', async () => {
+    const response = await getUserAccountDetailByEmail(genNewEmailAPI)
+
+    expect(response.responseCode).toBe(200)
+    expect(response.user).toBeDefined()
+    expect(response.user.email.toLowerCase().includes(genNewEmailAPI.toLowerCase())).toBe(true)
+    
+})
+
+
 })
 
 test('postToVerifyLoginWithoutEmailParameter', async () => {
@@ -91,3 +115,14 @@ test('postToVerifyLoginWithoutEmailParameter', async () => {
     expect(response.message).toBeDefined()
     expect(response.message).toBe('Bad request, email or password parameter is missing in POST request.')
 })
+
+test('deleteToVerifyLogin', async () => {
+    const response = await deleteToVerifyLogin()
+
+    expect(response.responseCode).toBe(405)
+    expect(response.message).toBeDefined()
+    expect(response.message).toBe('This request method is not supported.')
+})
+
+
+
