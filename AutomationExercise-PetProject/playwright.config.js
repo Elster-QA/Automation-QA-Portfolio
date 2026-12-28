@@ -8,7 +8,12 @@ module.exports = defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,
-  reporter: 'line',
+  reporter: [
+    ['list'],
+    ['allure-playwright', {
+        resultsDir: 'allure-results'
+    }]
+],
 
   use: {
     trace: 'on-first-retry',
