@@ -6,6 +6,11 @@ on:
     # push:
     #   branches: [ main ]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   playwrighttests:
     runs-on: ubuntu-latest
@@ -23,10 +28,7 @@ jobs:
       - name: Run tests
         working-directory: ./AutomationExercise-PetProject
         run: |
-          echo "Install dependencies from lockfile"
           npm ci
-
-          echo "Run playwright tests"
           npm run test:ci
 
       - name: Install Java
@@ -57,3 +59,21 @@ jobs:
           name: allure-results
           path: AutomationExercise-PetProject/allure-results/
           retention-days: 14
+
+      - name: Upload report to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: AutomationExercise-PetProject/allure-report/
+
+  deploy:
+    needs: playwrighttests
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
