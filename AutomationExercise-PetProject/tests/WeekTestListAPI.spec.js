@@ -12,6 +12,9 @@ import { postToVerifyLoginWithoutEmailParameter } from '../page-objects/API-obje
 import { deleteToVerifyLogin } from '../page-objects/API-objects/deleteToVerifyLoginNeg'
 import {getUserAccountDetailByEmail} from '../page-objects/API-objects/getUserAccountDetailByEmail'
 import {postToVerifyLoginWithInvalidDetails} from '../page-objects/API-objects/postToVerifyLoginWithInvalidDetailsNeg'
+import {putMethodToUpdateUserAccount} from '../page-objects/API-objects/putMethodToUpdateUserAccount'
+import {deleteMethodToDeleteUserAccount} from '../page-objects/API-objects/deleteMethodToDeleteUserAccount'
+
 
 
 
@@ -66,7 +69,7 @@ test('postToSearchProductWithoutParameter', async () => {
 })
 
 
-test.describe('Create account and verify login', () => {
+test.describe('UnionSERIALStest', () => {
 
     test.describe.configure({ mode: 'serial' })
 
@@ -104,6 +107,23 @@ test('getUserAccountDetailByEmail', async () => {
     expect(response.user.email.toLowerCase().includes(genNewEmailAPI.toLowerCase())).toBe(true)
     
 })
+
+test('putMethodToUpdateUserAccount', async () => {
+        const response = await putMethodToUpdateUserAccount(genNewEmailAPI, adressDataAPI)
+
+        expect(response.responseCode).toBe(200)
+        expect(response.message).toBeDefined()
+        expect(response.message).toBe('User updated!')
+    })
+
+    test('deleteMethodToDeleteUserAccount', async () => {
+        const response = await deleteMethodToDeleteUserAccount(genNewEmailAPI)
+
+        expect(response.responseCode).toBe(200)
+        expect(response.message).toBeDefined()
+        expect(response.message).toBe('Account deleted!')
+    })
+
 
 
 })
