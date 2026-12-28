@@ -29,6 +29,13 @@ jobs:
           echo "Run playwright tests"
           npm run test:ci
 
+      - name: Install Java
+        if: always()
+        run: |
+          apt-get update
+          apt-get install -y openjdk-17-jre-headless
+          java -version
+
       - name: Generate Allure Report
         if: always()
         working-directory: ./AutomationExercise-PetProject
