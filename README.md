@@ -1,3 +1,5 @@
+
+
 # Automation QA Portfolio
 
 Welcome to my **Automation QA Portfolio**.
@@ -29,10 +31,6 @@ A practical automation testing project developed while completing Rick Schubert'
 - API testing and network mocking.
 - GitHub Actions integration (CI) using Docker.
 
-**GitHub Actions — CI Status:**
-
-[![Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
-
 ### 2. Automation Exercise — Pet Project
 
 **Path:** [`AutomationExercise-PetProject/`](https://github.com/Elster-QA/Automation-QA-Portfolio/blob/main/AutomationExercise-PetProject)
@@ -55,6 +53,12 @@ An independent automation testing project built to practice and demonstrate UI t
 - Allure reporting integration for generating detailed test execution reports.
 - HTML reports with test results, execution steps, and test status overview.
 
+**GitHub Actions — CI Status:**
+
+[![Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
+
+Automated Playwright tests are executed through GitHub Actions. The workflow runs in a Docker container and displays the execution status above.
+
 ## Repository Structure
 
 ```text
@@ -74,3 +78,4 @@ Automation-QA-Portfolio/
 ## About This Portfolio
 
 This repository brings together practical automation testing projects focused on developing and improving my QA Automation skills.
+
