@@ -8,13 +8,14 @@ This repository contains my automation testing projects, demonstrating my practi
 
 ### 1. Udemy — Rick Schubert Course
 
-**Path:** [`Udemy-Rick-Schubert-Course/`](./Udemy-Rick-Schubert-Course/)
+**Path:** [`Udemy-Rick-Schubert-Course/`](https://github.com/Elster-QA/Automation-QA-Portfolio/blob/main/Udemy-Rick-Schubert-Course)
 
 A practical automation testing project developed while completing Rick Schubert's Playwright course.
 
 **Course Certificate:** [View Certificate of Completion](https://www.udemy.com/certificate/UC-8e4d8577-8dff-4378-b1cc-aa897cab0b5a/)
 
 **Technologies:**
+
 - JavaScript
 - Node.js
 - Playwright
@@ -22,6 +23,7 @@ A practical automation testing project developed while completing Rick Schubert'
 - Docker
 
 **Key Features:**
+
 - UI test automation with Playwright.
 - Page Object Model (POM).
 - API testing and network mocking.
@@ -29,20 +31,31 @@ A practical automation testing project developed while completing Rick Schubert'
 
 **GitHub Actions — CI Status:**
 
-[![Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
+[Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions) ([image](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg))
 
 [View GitHub Actions workflows and test execution history](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
 
 ### 2. Automation Exercise — Pet Project
 
-**Path:** [`AutomationExercise-PetProject/`](./AutomationExercise-PetProject/)
+**Path:** [`AutomationExercise-PetProject/`](https://github.com/Elster-QA/Automation-QA-Portfolio/blob/main/AutomationExercise-PetProject)
 
 An independent automation testing project built to practice and demonstrate UI test automation skills.
 
 **Technologies:**
+
 - JavaScript
 - Node.js
 - Playwright
+- Allure
+
+**Key Features:**
+
+- UI test automation with Playwright.
+- Page Object Model (POM).
+- Environment-based test configuration.
+- GitHub Actions integration (CI).
+- Allure reporting integration for generating detailed test execution reports.
+- HTML reports with test results, execution steps, and test status overview.
 
 ## Repository Structure
 
