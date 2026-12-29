@@ -11,8 +11,10 @@ module.exports = defineConfig({
   reporter: [
     ['list'],
     ['allure-playwright', {
-        resultsDir: 'allure-results'
-    }]
+    resultsDir: 'allure-results',
+    detail: false,
+    reportMatchers: true
+}]
 ],
 
   use: {
