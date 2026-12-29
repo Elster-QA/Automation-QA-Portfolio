@@ -31,9 +31,7 @@ A practical automation testing project developed while completing Rick Schubert'
 
 **GitHub Actions — CI Status:**
 
-[Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions) ([image](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg))
-
-[View GitHub Actions workflows and test execution history](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
+[![Playwright Tests](https://github.com/Elster-QA/Automation-QA-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Elster-QA/Automation-QA-Portfolio/actions)
 
 ### 2. Automation Exercise — Pet Project
 
