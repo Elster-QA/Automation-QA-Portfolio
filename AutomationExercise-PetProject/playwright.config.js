@@ -12,8 +12,7 @@ module.exports = defineConfig({
     ['list'],
     ['allure-playwright', {
     resultsDir: 'allure-results',
-    detail: false,
-    reportMatchers: true
+   
 }]
 ],
 
